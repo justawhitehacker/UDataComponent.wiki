@@ -1,4 +1,4 @@
-# Table of Contents
+# UDataComponent Wikis
 
 - [[Introduction]]
 - [[Why did I create UDataComponent?]]
