@@ -1,6 +1,5 @@
 # Table of Contents
 
-- [[Home]]
 - [[Introduction]]
 - [[Why did I create UDataComponent?]]
 - [[State Machines]]
