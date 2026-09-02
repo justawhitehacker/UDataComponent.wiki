@@ -1,6 +1,6 @@
 # UDataComponent Wikis
 
-- Introduction
+- ## [[Introduction]] ##
 - [[Why did I create UDataComponent?]]
 - [[State Machines]]
 - [[What is Info?]]
