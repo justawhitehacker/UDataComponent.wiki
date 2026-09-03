@@ -30,3 +30,5 @@ With explicit human-like state machines, you'll probably understand quickly by h
 --------
 
 *Died* is a state where a human is unable to do anything, leave alone doing an activity. In UDataComponent, it represents that the record is being removed.
+
+To check current state of a record, use `record.CurrentState`. Want detail informations about checking current state? See CurrentState in "What is Record?" list.
