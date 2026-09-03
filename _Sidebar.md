@@ -1,8 +1,8 @@
 # UDataComponent Wikis
 
-- ## [[Introduction]] ##
-- ## [[Why did I create UDataComponent?]] ##
-- ## [[State Machines]] ##
+- [[Introduction]]
+- [[Why did I create UDataComponent?]]
+- [[State Machines]]
 - [[What is Info?]]
 - [[What is Record?]]
 - [[What is Read-only Record?]]
