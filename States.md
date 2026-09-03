@@ -8,7 +8,10 @@ Quick informations, these lists are the state names:
 5. Sleeping
 6. Died
 
+--------
 With explicit human-like state machines, you'll probably understand quickly by how the record of a player works. Just take a similiar stages of a human's activity. When you *Asleep*, there is nothing you can do while asleep. That's why in UDataComponent, it represents a record wasn't loaded yet or *WakingUp*.
+
+--------
 
 *WakingUp* is where a human is finally awake from their sleep, but not prepared to do any activities yet. In UDataComponent, it represents that current record is finally loaded but cannot be used yet, because not prepared or *Ready*.
 
