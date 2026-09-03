@@ -1,7 +1,7 @@
 # What is State Machines?
 
 <p align="center">
-    <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/StateMachine-Example.png" alt="Example">
+    <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/StateMachine-Example.png" alt="Example" />
 </p>
 _Example of state machine_
 
