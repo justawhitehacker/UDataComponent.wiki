@@ -34,7 +34,7 @@
     - [[CurrentState]]
 - [[What is Read-only Record?]]
 - [[Pull-and-Go]]
-- [[Writing Data]]
+- [[Reading-Writing Data]]
 - [[Ownership and Session]]
 - [[Events]]
 - [[Detaching]]
