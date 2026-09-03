@@ -1,1 +1,0 @@
-To check current state of a record, use `record.CurrentState`. Want detail informations about checking current state? See CurrentState in "What is Record?" list.
