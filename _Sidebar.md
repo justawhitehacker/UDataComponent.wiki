@@ -4,7 +4,8 @@
 - [[Why did I create UDataComponent?]]
   - [[Why did I create UDataComponent?]]
   - [["What if I preferred another module than yours?"]]
-  
+  - [[What's difference between ProfileStore and UDataComponent?]]
+  - [[Is UDataComponent just a "DataStore2 v2"?]]
 - [[State Machines]]
 - [[What is Info?]]
 - [[What is Record?]]
