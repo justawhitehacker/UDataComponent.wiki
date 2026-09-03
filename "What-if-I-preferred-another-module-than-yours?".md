@@ -1,0 +1,3 @@
+Well, if you asked that question, the answer is... it's okay. I knew that all creations will be used by what you need. If you need a simple, fast, and easy data handling, just use DataStore2. If you wanted a secure, but still with simple environtment, just use ProfileService or ProfileStore. So, everything what you'll use based of what you need.
+
+But, if you want really-secure, features-rich, and advanced concurrent system data handling, I'll consider you to use my module, UDataComponent. All what you need for your games, you can find in this module. Simple projects, Small games, Mid games, or even Big games.
