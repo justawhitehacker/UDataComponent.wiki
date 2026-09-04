@@ -1,3 +1,9 @@
+<p align="center">
+   <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/UDC-Info-Unremoved.jpg" alt="UDataComponent Info" />
+</p>
+
+**[This image is my creation with *Canva* to visual Info in UDC]**
+
 Info or _Info-Level_ in UDataComponent is a level where a datastore contains all records in one place, and being the builder of systems before any records doing their actions. In Info, there are so many configurations and internal set-ups. Those configurations are leading you to a good system if you didn't make any mess in builder configurations inside of Info.
 
 Info also contains Queues, System dictionaries, listener tables, boolean flags for absolute machine jobs, and the profile tables that will help you to access same info in another script without minding any changes, in order to only access. This is also can be imagine as "Home for All Records", where all records working depends of their current Info. 
