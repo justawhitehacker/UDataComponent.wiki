@@ -2,3 +2,18 @@
     <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/UDC-Record-1.png" height="300" width="250" />
     <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/UDC-Record-2.png" height="300" width="250" />
 </div>
+
+**[Those images are edited in Canva, as example for what is a record look like in visual]**
+
+In UDC, Record is a history of a player that contains the sessions, actual data, version, and compression flag. Where the elements in record will be automatically handled by UDC itself, meanwhile the player is just receiving the real data of their own records. The record not only includes the data structures that contained by the player, also record can be meaning like "what is Player doing?" or "what does the Player bring?".
+
+Before the record prepared with _Ready()_ calls, the record was in phase "Sealed Record" that haven't been validated and decompressed yet by UDC, once you prepared the record, it will actually turn into the actual Record. Usually, one player holds one record that contained their current server session, ownership bound, version, and the actual data. Not a raw data.
+
+In Record concept, the reason of only one player can hold a record. Because a record is can only be claimed by one record, to prevent anonymous owner or player to write or modify the record. Also, only a server that owns the same record. When many servers trying to modify same record, meanwhile the record was actually being held by a server. Those servers won't change anything. Even though they were trying to claim the same record or prepared it, they won't be allowed to prepared the data, because only the claimer server that can prepare or modify the record. But, when the claimer server doesn't do anything on the record that its claimed, like writing or changing, and the duration hits or more than `Info.StaleServerClaimingTime` duration. The server that want to claim the data, will be allowed and the data can be prepared and the session changes officially.
+
+For ownership of the record, when other owners or players tried to use a record that had been claimed by another player before, they won't be allowed for trying to prepare the record, leave alone making any changes. This is because when an owner has been claimed a record for the first-time, **The record won't able to be claimed by other players forever.** This means that the record will be possessively bound and cannot be transferred its ownership to another player. Even though you tried to release the record, it just only release the current server session, not the bound player.
+
+So, Record in UDC, the session for server session is not forever, because depends on the Last Heartbeat or activity that makes the heartbeat of record still running. If there is no activity that actually triggers the heartbeat, it's potentially allowing to other servers to claim. For ownership, it's a forever binding and you can't change it. Unless you're using a plugin or raw DataStore to change the ownership of record.
+
+***((WARNING: I WOULD NOT TO RECOMMEND YOU CHANGING THE OWNERSHIP OF A RECORD, IT WILL LEAD TO DATA CORRUPTION))***
+
