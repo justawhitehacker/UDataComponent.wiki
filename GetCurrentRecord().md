@@ -65,4 +65,19 @@ The codes at above, it shows that how ownership works for modify validation when
 
 If you asked, how did the record know if the player matching was different with the actual owner? In this case, the record unallowed the anonymous owner when the record is committing for writing then save the data. When the UDC detects the actual owner that bound with the data was different with the committer that tries to write the data, will return nothing but nil. And the writing functions will return false. Same story with loading the record.
 
+This is code inside of the UDC, when the record committing into DataStore:
+```luau
+-- inside of a pcall
+meta._DataStore:UpdateAsync(record.Key, function(CurrentData)
+    if CurrentData and CurrentData.__bounds and CurrentData.__bounds.id then -- etc...
+        -- etc...
+
+        if thisOwnerId ~= CurrentData.__bounds.id then -- if committer was different with bound owner
+            return nil -- will return that there is no change in the data
+        end
+    end
+end)
+```
+And after the external system of UDC returns nil value from the _UpdateAsync_. The UDC will capture that as unallowed permission, and give false to the result of writing function. And with that system too, the thread that currently called the writing function, will be yielded or paused, to make sure the return result was true or false. If false, the commit is failed. Vice versa.
+
 ***((WARNING: IN RECORD FIELDS, THERE ARE ALSO SOME MEMBERS WITH PREFIX "_", IT MEANS A PRIVATE MEMBER, DON'T MESS WITH THEM.))***
