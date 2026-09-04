@@ -4,6 +4,8 @@
     <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/StateMachine-Example.png" alt="Example" />
 </p>
 
+**[This image is from one of my simple project of Directional Walk in UE, using hybird C++ and Blueprints. With using State Machine]**
+
 State Machine is a state that created with enumeration value or string, that showing the behavior of current system. State Machine is being showed as independent value, that resembles the system as if "Hey, currently I'm **Mad!**" or "Oh, I'm **Happy!**", those are state machines for emotions that resemble your current emotions. So, in programming, state machines are used to indicates the current "emotion" or behavior of this machine or system. Like locomotion systems in Roblox, that shown in Enum.HumanoidState. And those enumerations are showing the machine behavior of player's humanoid, like Running, Physics, Platform Stand, etc.
 
 To make you more understand, this is example how did state machines work.
