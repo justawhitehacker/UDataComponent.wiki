@@ -1,5 +1,5 @@
 <p align="center">
-   <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/UDC-Info-Unremoved.jpg" alt="UDataComponent Info" style="height: 300px; width: 100px;" />
+   <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/UDC-Info-Unremoved.jpg" alt="UDataComponent Info" style="height: 150px; width: 50px;" />
 </p>
 
 **[This image is my creation with *Canva* to visual Info in UDC]**
