@@ -6,6 +6,7 @@
   - [["What if I preferred another module than yours?"]]
   - [[What's difference between ProfileStore and UDataComponent?]]
   - [[Is UDataComponent just a "DataStore2 v2"?]]
+  - [[Sneak Peek]]
 - [[State Machines]]
   - [[What did State Machines do in UDataComponent?]]
   - [[States]]
