@@ -81,6 +81,6 @@ These are Public Configurations that you should know (not all), that will pair g
 
 ----------
 
-For override or edit the configurations, you can get change it through the Info members or table matching in arguments.
+For override or edit the configurations, you can change it through the Info members or table matching in arguments.
 
 **((Note: If you ever got typo while overriding configurations with table from function's arguments, you would make another one instead filtered. Always see the chars when using the table.))**
