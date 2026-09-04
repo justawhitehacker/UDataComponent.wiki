@@ -1,8 +1,8 @@
 # GetCurrentRecord(Key: string | number, OwnerOfThisRecord: Player?): UDCRecord
 
 Where:
- `Key: string | number` expects string or number as key to access a record.
- `OwnerOfThisRecord: Player?` to claim the record if it was not accessed before, after claimed, must be filled with same player.
+- `Key: string | number` expects string or number as key to access a record.
+- `OwnerOfThisRecord: Player?` to claim the record if it was not accessed before, after claimed, must be filled with same player.
 
 This function access you to a record of player. Where the data of player is contained and can be modified with after prepared. Remember that once you loaded the record for the first time, regardless since player joined or anywhere else. You can access the same record without trying to load the record again, because the record is marked as active after getting loaded and prepared. How is it marked as active after loaded? Because the Info have been marked the record, and once you tried to access same record, the Info would give you the same active record from the storage.
 
@@ -61,3 +61,7 @@ ShopEvent.OnServerEvent:Connect(function(Player, ItemID, Amount)
     -- in here, you don't need to load.. just modificate.
 end)
 ```
+
+The codes at above, it shows that how ownership works for modify validation when it enters to critical-session like shopping or selling station systems. When the exact owner gets their own record, to change the data, UDC will allow the matched owner to do everything on their own record. Whereas the record has been claimed by another owner, and the event signal gives another player that tries to enter into the claimed record. It won't be allowed, because the record have been possessively claimed by another owner. ONLY THE OWNER WHO CAN MODIFY THE DATA OF THE RECORD.
+
+***((WARNING: IN RECORD FIELDS, THERE ARE ALSO SOME MEMBERS WITH PREFIX "_", IT MEANS A PRIVATE MEMBER, DON'T MESS WITH THEM.))***
