@@ -4,7 +4,7 @@ Where:
 - `Key: string | number` expects string or number as key to access a record.
 - `Version: string?` optionally a DataStore's version key for a record.
 
-This function will return a read-only fields/tables that you can use to view the current record, because have been deep-frozen. You can see the data, version (UDC Version), and the owner who owns this record.
+This function will return a read-only fields/tables that you can use to view the current record, because have been deep-frozen. You can see the data, version (UDC Version), and the owner who owns this record. Meanwhile you don't need to load and prepare the data to view, because acts as read-only members that you can't interfere inside.
 
 When you put the Version into the parameter, it will give the history record of exact Version that had been committed before. And this Version is not a same version that came from UDC. But actual DataStore's version. Without using Version, this function will give the newest record's history or current record history.
 
