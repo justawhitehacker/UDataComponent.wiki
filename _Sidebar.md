@@ -47,7 +47,7 @@
   - [[ForceWrite()]]
   - [[ForceSave()]]
 - [[Ownership and Session]]
-  - [[Notice()]]
+  - [[ResetOwnership()]]
   - [[Ownership]]
   - [[Session Locking]]
   - [[Mutexes]]
