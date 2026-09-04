@@ -63,4 +63,6 @@ end)
 
 The codes at above, it shows that how ownership works for modify validation when it enters to critical-session like shopping or selling station systems. When the exact owner gets their own record, to change the data, UDC will allow the matched owner to do everything on their own record. Whereas the record has been claimed by another owner, and the event signal gives another player that tries to enter into the claimed record. It won't be allowed, because the record have been possessively claimed by another owner. ONLY THE OWNER WHO CAN MODIFY THE DATA OF THE RECORD.
 
+If you asked, how did the record know if the player matching was different with the actual owner? In this case, the record unallowed the anonymous owner when the record is committing for writing then save the data. When the UDC detects the actual owner that bound with the data was different with the committer that tries to write the data, will return nothing but nil. And the writing functions will return false. Same story with loading the record.
+
 ***((WARNING: IN RECORD FIELDS, THERE ARE ALSO SOME MEMBERS WITH PREFIX "_", IT MEANS A PRIVATE MEMBER, DON'T MESS WITH THEM.))***
