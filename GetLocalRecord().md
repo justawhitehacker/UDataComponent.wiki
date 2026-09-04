@@ -25,7 +25,7 @@ EditName.OnServerEvent:Connect(function(Player, RequestName)
     
     local result = coroutine.yield()
 
-    // etc...
+    -- etc...
 end)
 ```
 
@@ -35,12 +35,12 @@ Not only that example, also you can create a real-time update of same Info. When
 
 ```luau
 ClaimEvent.OnServerEvent:Connect(function(Player)
-    // validations...
+    -- validations...
 
     local UpdateInfo = Info:GetLocalRecord()
     if not UpdateInfo:IsRecorded() then return end -- to make sure if this record is currently active
     
-    // other validations... bla bla
+    -- other validations... bla bla
 
     if UpdateInfo.Data and UpdateInfo.Data.ClaimerEvent > 500 then
         print("Oops! The event is now over, sorry!")
