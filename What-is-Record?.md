@@ -3,9 +3,9 @@
     <img src="https://github.com/justawhitehacker/UDataComponent/blob/UDataComponent-v2.0/img/UDC-Record-2.png" height="300" width="250" />
 </div>
 
-**[Those images are edited in Canva, as example for what is a record look like in visual]**
+**[These images are my creation in _Canva_ to visual Record in UDC]**
 
-In UDC, Record is a history of a player that contains the sessions, actual data, version, and compression flag. Where the elements in record will be automatically handled by UDC itself, meanwhile the player is just receiving the real data of their own records. The record not only includes the data structures that contained by the player, also record can be meaning like "what is Player doing?" or "what does the Player bring?".
+In UDC, Record is a history or informations of a player that contains the sessions, actual data, version, and compression flag. Where the elements in record will be automatically handled by UDC itself, meanwhile the player is just receiving the real data of their own records. The record not only includes the data structures that contained by the player, also record can be meaning like "what is Player doing?" or "what does the Player bring?".
 
 Before the record prepared with _Ready()_ calls, the record was in phase "Sealed Record" that haven't been validated and decompressed yet by UDC, once you prepared the record, it will actually turn into the actual Record. Usually, one player holds one record that contained their current server session, ownership bound, version, and the actual data. Not a raw data.
 
@@ -25,3 +25,41 @@ And for the data of a record, whether it's compressed or not, it will always con
 
 A Record that have been loaded and prepared in first-initialization still can be accessed for the same reference from other places. Because UDC will actively store the active record into a table and the reference points to the exact Record, because not cloned. That's why you shouldn't to use Profile tables like ProfileStore that you need to do, because you will always return the same-exact record on other places after loaded and prepared. Until the record released from the session.
 
+# Local Record
+
+Local Record is a record that available independently from server sessions or ownership claiming. Because Local Record is owned by current Info, and can be used by all players or owners, from different multi-servers. Local Record in purpose free from the sessions and ownerships, because this record is a global record for all records in the same Info. And you can only use it when you need a global real-time update over all records, such as limited events, remaining objects in a global shop, etc.
+
+But a thing that you should know is that Local Record could make a race condition, because multi-servers can write at the same time of Local Record. This is why you should not use Local Record for critical objects like Money or that affects the economy of your game.
+
+# Read-Only Record
+
+Read-Only Record is a record that only views read-only table of a record. Containing `.Data`, `.Version`, and `.Owner` (for Read-Only Local Record, `.Owner` will be always to return `nil`). This is useful when you just want to see the data of a record without having a job to change the data or load and prepare the record to see. 
+
+# How to access Record?
+
+From previous documentation, I've mentioned _GetCurrentRecord()_, _ViewCurrentRecord()_, etc.
+
+For quick documentations, these are functions to access each level:
+- `GetCurrentRecord()`: Returns a record of the player
+- `GetLocalRecord()`: Returns the global record or local record of this Info
+- `ViewCurrentRecord()`: Returns a read-only field record of the player
+- `ViewLocalRecord()`: Returns the read-only field global record or local record of this Info
+
+This is code for how to access Record level:
+```luau
+Players.PlayerAdded:Connect(function(Player)
+    local Record = Info:GetCurrentRecord(Player.UserId, Player) -- this is how you access an record
+end)
+```
+
+For read-only record:
+```luau
+SeeData.OnServerInvoke = function(Player, IDToSee)
+    if typeof(IDToSee) ~= "number" then return nil end
+
+    local View = Info:ViewCurrentRecord(IDToSee)
+    return View.Data
+end
+```
+
+**Quick Informations: Info contains all records, and a Record contains the player's informations, include the data.**
