@@ -15,5 +15,13 @@ For ownership of the record, when other owners or players tried to use a record 
 
 So, Record in UDC, the session for server session is not forever, because depends on the Last Heartbeat or activity that makes the heartbeat of record still running. If there is no activity that actually triggers the heartbeat, it's potentially allowing to other servers to claim. For ownership, it's a forever binding and you can't change it. Unless you're using a plugin or raw DataStore to change the ownership of record.
 
-***((WARNING: I WOULD NOT TO RECOMMEND YOU CHANGING THE OWNERSHIP OF A RECORD, IT WILL LEAD TO DATA CORRUPTION))***
+***((WARNING: I WOULD NOT TO RECOMMEND YOU CHANGING THE OWNERSHIP OF A RECORD, IT WILL LEAD TO DATA CORRUPTION.))***
+
+Compression flags that contained inside of a record ('C' for Compressed and 'R' for Raw/Real) is used for UDC to detects whether the data of this record had been compressed or not. And during the decompression session (in _Ready()_, see Pull-and-Go doc), UDC will automatically change it back into real data and you can use it once the record is prepared and ready. That's why you should never ever to change the flag of a record, because UDC is relying on the flag to check whether the data is compressed or not.
+
+And for the data of a record, whether it's compressed or not, it will always contain `buffer` value. Because before UDC commits the actual data to DataStore, the data will be changed into JSON's table in string value and then converted into `buffer` value. To works well with the compression.
+
+***((WARNING: WHEN YOU TRIED TO CHANGE THE DATA OF A SEALED RECORD INTO OTHER THINGS, THE RECORD WILL BE CORRUPTED AND CAN'T BE USED ANYMORE.))***
+
+A Record that have been loaded and prepared in first-initialization still can be accessed for the same reference from other places. Because UDC will actively store the active record into a table and the reference points to the exact Record, because not cloned. That's why you shouldn't to use Profile tables like ProfileStore that you need to do, because you will always return the same-exact record on other places after loaded and prepared. Until the record released from the session.
 
