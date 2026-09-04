@@ -1,6 +1,8 @@
 # GetLocalRecord(): UDCRecord
 
-This function similiars to _GetCurrentRecord()_ function that returns the current record of a player. But, this will return local record that independent from any ownership possession. This record only owned by the current Info, but the session still locked by current server until released. This record also free from ownership expiration and owner mismatch. Because this record can be used by all players.
+This function similiars to _GetCurrentRecord()_ function that returns the current record of a player. But, this will return local record that independent from any ownership possession. This record only owned by the current Info, and independent from server's session locking. This record also free from ownership expiration and owner mismatch. Because this record can be used by all players.
+
+***((WARNING: BECAUSE OF LOCAL RECORD INDEPENDENTLY RUNNING WITHOUT SERVER SESSION LOCKING AND OWNERSHIP, IT'LL EASILY LEAD TO RACE CONDITION!))***
 
 To use this function, you can use it when you're trying to make a system that still integrating with all records, but wanted a real-time update when a commit happened. If you're planning to make that such system, I would recommend you to use this function. 
 
