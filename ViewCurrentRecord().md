@@ -26,7 +26,7 @@ Viewer.OnServerInvoke = function(Player, IDToSearch)
  
     local ViewRecord = Info:ViewCurrentRecord(IDToSearch) -- as if you want to see just newest record
     return true, ViewRecord.Data
-end)
+end
 ```
 
 Code at above, shows you how to utilize this function when tries to see a record without any intention to change it. But with _OnServerInvoke_ that existed on RemoteFunction, worth to think if you ever put a heavy-yielding in the function, it potentially gives a long-yield or worse Infinity-yield that possibly happened.
