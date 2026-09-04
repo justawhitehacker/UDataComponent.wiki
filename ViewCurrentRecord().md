@@ -1,8 +1,8 @@
 # ViewCurrentRecord(Key: string | number, Version: string?): UDCReadOnlyRecord
 
 Where:
-- `Key: string | number` a string or number value of record's key
-- `Version: string?` optionally a DataStore's version key for a record
+- `Key: string | number` expects string or number as key to access a record.
+- `Version: string?` optionally a DataStore's version key for a record.
 
 This function will return a read-only fields/tables that you can use to view the current record, because have been deep-frozen. You can see the data, version (UDC Version), and the owner who owns this record.
 
