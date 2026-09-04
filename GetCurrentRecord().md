@@ -48,12 +48,11 @@ When you tried to access the same record, whether it was an event or immediate i
 ```luau
 ShopEvent.OnServerEvent:Connect(function(Player, ItemID, Amount)
     -- Always check server-sided
-    if typeof(ItemID) ~= "number" or typeof(Amount) ~= "number then
+    if typeof(ItemID) ~= "number" or typeof(Amount) ~= "number" then
         return
     end
 
     Amount = math.clamp(Amount, 0, 999) -- based of your game system
-
     if ItemID > IndexMax then return end
 
     local Record = Info:GetCurrentRecord(Player.UserId, Player) -- same owner player!
