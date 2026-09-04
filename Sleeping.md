@@ -1,0 +1,1 @@
+Sleeping is a state where the record is failed to turn the state into **Ready**, this is happened when you're trying to call *Ready()* function after *Awake()* but failed because hard-checking fails. In this state, you were able to reattempting to call *Ready()* while hopefully the record is finally prepared and ready.
