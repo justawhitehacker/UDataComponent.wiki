@@ -3,7 +3,7 @@
 Where:
 - `Version: string?` optionally a version from DataStore to see previous record's history
 
-This function returns the read-only table about current record. Similiar with _ViewCurrentRecord()_ that views the record from history or currently, but this returns current or history of Local Record. Also, the Version in parameter should be inserted from DataStore's version that can be obtained from _ListVersionAsync_.
+This function returns the read-only table about current record. Similiar with _ViewCurrentRecord()_ that views the record from history or currently, but this returns current or history of Local Record. Also, the Version in parameter should be inserted from DataStore's version that can be obtained from _ListVersionsAsync_.
 
 The fiels will be:
 - `Data: any`: Data of current record
@@ -26,4 +26,4 @@ end
 
 Code at above, the function will give the newest local record history that is currently running.
 
-***((Caution: The View may just return an unsynchronized result, when there are multi-servers trying to write the local record.))***
+***((Caution: The View may just return an unsynchronized result, when there were multi-servers trying to wrote the local record.))***
