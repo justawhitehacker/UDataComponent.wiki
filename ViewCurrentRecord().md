@@ -30,4 +30,5 @@ end)
 Code at above, shows you how to utilize this function when tries to see a record without any intention to change it. But with _OnServerInvoke_ that existed on RemoteFunction, worth to think if you ever put a heavy-yielding in the function, it potentially gives a long-yield or worse Infinity-yield that possibly happened.
 
 **((Note 1: Use _ListVersionAsync_ from DataStore to get the version for this function.))**
+
 **((Note 2: When the record wasn't even used, it just give _nil_ on .Data, 0 on .Version, and _nil_ for .Owner .))**
