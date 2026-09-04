@@ -8,7 +8,7 @@ This function will return a read-only fields/tables that you can use to view the
 
 When you put the Version into the parameter, it will give the history record of exact Version that had been committed before. And this Version is not a same version that came from UDC. But actual DataStore's version. Without using Version, this function will give the newest record's history or current record history.
 
-**((Note 1: Use _ListVersionAsync_ from DataStore to get the version for this function.))**
+**((Note: Use _ListVersionsAsync_ from DataStore to get the version for this function.))**
 
 What will return of this function (UDCReadOnlyRecord) is:
 - `Data: any`: Returning the data that currently contained in the record
@@ -31,4 +31,4 @@ end
 
 Code at above, shows you how to utilize this function when tries to see a record without any intention to change it. But with _OnServerInvoke_ that existed on RemoteFunction, worth to think if you ever put a heavy-yielding in the function, it potentially gives a long-yield or worse Infinity-yield that possibly happened.
 
-**((Note 2: When the record wasn't even used, it just give _nil_ on .Data, 0 on .Version, and _nil_ for .Owner .))**
+**((Note: When the record wasn't even used, it just give _nil_ on .Data, 0 on .Version, and _nil_ for .Owner .))**
