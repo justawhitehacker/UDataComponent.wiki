@@ -1,1 +1,3 @@
 Sleeping is a state where the record is failed to turn the state into **Ready**, this is happened when you're trying to call *Ready()* function after *Awake()* but failed because hard-checking fails. In this state, you were able to reattempting to call *Ready()* while hopefully the record is finally prepared and ready.
+
+In this state, you won't able to modificate the record as **Ready** state. Because this state is a fallback-state to indicates if the record is actually can be used or not.
